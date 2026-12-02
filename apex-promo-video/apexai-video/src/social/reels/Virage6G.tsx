@@ -11,7 +11,7 @@ import DATA from "../../data/virage6-g.json";
 
 /**
  * Reel « Plus de 2 g au virage 6 » (27/11).
- * Données : tour 4 pour le passage animé, g latéral GPS en moyenne glissante sur 0,5 s ; barres des 10 tours, sans valeurs.
+ * Données : tour 4 pour le passage animé, g latéral GPS en moyenne glissante sur 0,5 s ; barres des 9 tours chronométrés, sans valeurs.
  * Un seul chiffre mis en avant : 2 g.
  */
 export type V6View = "hook" | "turn" | "helmet" | "neck" | "bars" | "slow" | "rule" | "end";
@@ -138,7 +138,7 @@ const Helmet: React.FC<{ lean: number; neck: number; arrow: number }> = ({ lean,
 const Bars: React.FC<{ T: number; t0: number; litAt: number; slow: boolean }> = ({ T, t0, litAt, slow }) => {
   const H = 600;
   const left = 96;
-  const step = (W - left) / 10;
+  const step = (W - left) / 9;
   const lineY = H - (2 / GMAX) * H;
   return (
     <div style={{ position: "relative", width: W, height: H + 80 }}>
@@ -191,8 +191,8 @@ export const Virage6G: React.FC<{ T: number; t0: number; t1: number; view: V6Vie
     );
   }
   if (view === "turn") {
-    // temps vidéo vers temps réel du tour 4 : le franchissement des 2 g tombe sur « deux g » (4,65 s)
-    const tr = kf(T, [t0, 4.65, 5.4, t1], [-2.6, CROSS, 0, 0.45], E.linear);
+    // temps vidéo vers temps réel du tour 4 : le franchissement des 2 g tombe sur « deux g » (4,05 s)
+    const tr = kf(T, [t0, 4.05, 4.8, t1], [-2.6, CROSS, 0, 0.45], E.linear);
     const s = sample(tr);
     const trail = RUN.filter((r) => r.t <= tr && r.t >= tr - 0.9).map((r) => r.p).concat([s.p]);
     return (
@@ -215,11 +215,11 @@ export const Virage6G: React.FC<{ T: number; t0: number; t1: number; view: V6Vie
           <KLine T={T} text="À plus de *2 g*" start={t0} size={104} />
         </div>
         <div style={box(470)}>
-          <Helmet lean={k} neck={0} arrow={prog(T, 7.75, 8.25, E.outExpo)} />
+          <Helmet lean={k} neck={0} arrow={prog(T, 7.2, 7.7, E.outExpo)} />
         </div>
-        {T >= 9.1 ? (
+        {T >= 9.05 ? (
           <div style={box(1150)}>
-            <KLine T={T} text="*2 ×* leur poids" start={9.15} size={112} />
+            <KLine T={T} text="*2 ×* leur poids" start={9.1} size={112} />
           </div>
         ) : (
           <div style={{ ...box(1170), textAlign: "center", fontFamily: FONT.body, fontWeight: 600, fontSize: 48, color: INK.soft, ...reveal(T, t0 + 0.6, { dur: 0.4 }) }}>{fr("Ta tête et ton casque")}</div>
@@ -247,7 +247,7 @@ export const Virage6G: React.FC<{ T: number; t0: number; t1: number; view: V6Vie
           <KLine T={T} key={view} text={slow ? "*3 tours* les plus lents ici" : "Au virage 6, tour par tour"} start={t0} size={92} />
         </div>
         <div style={box(530)}>
-          <Bars T={T} t0={t0} litAt={13.75} slow={slow} />
+          <Bars T={T} t0={t0} litAt={13.35} slow={slow} />
         </div>
         <Mention T={T} t0={slow ? t0 - 1 : t0} top={1262} />
       </>

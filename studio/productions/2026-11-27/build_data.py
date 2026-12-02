@@ -1,5 +1,5 @@
 # Données du reel « Plus de 2 g au virage 6 » (27/11) : tracé du tour 4, passage au virage 6,
-# g latéral GPS (voie « GPS LatAcc », moyenne glissante 0,5 s) des 10 tours, au même point de piste.
+# g latéral GPS (voie « GPS LatAcc », moyenne glissante 0,5 s) des 9 tours chronométrés (le tour 10 de la session est la rentrée, exclu), au même point de piste.
 # Usage : python build_data.py <fichier_session.csv>
 import csv, json, math, sys
 import numpy as np
@@ -15,7 +15,7 @@ signed = np.convolve(raw, np.ones(50) / 50, "same")
 g = np.convolve(np.abs(raw), np.ones(50) / 50, "same")
 B = [float(x) for x in next(x for x in rows if x and x[0] == "Beacon Markers")[1].split()]
 edges = [0.0] + B + [float(t[-1])]
-lap = {n: (t >= edges[n]) & (t < edges[n + 1]) for n in range(1, 11)}
+lap = {n: (t >= edges[n]) & (t < edges[n + 1]) for n in range(1, 10)}
 
 k = math.cos(math.radians(float(la[lap[4]].mean())))
 X, Y = lo * k * 111320.0, -la * 111320.0  # mètres, nord en haut
@@ -24,7 +24,7 @@ win = lap[4] & (t > edges[4] + 22) & (t < edges[4] + 27)
 ref = np.flatnonzero(win)[np.argmax(g[win])]
 
 laps = []
-for n in range(1, 11):
+for n in range(1, 10):
     idx = np.flatnonzero(lap[n])
     dist = np.hypot(X[idx] - X[ref], Y[idx] - Y[ref])
     c = idx[np.argmin(dist)]
@@ -37,9 +37,9 @@ for x in laps:
     print(x)
 
 # contrôles contre la section Données de la fiche
-fiche = [1.78, 1.84, 1.79, 2.29, 2.19, 2.20, 2.22, 2.23, 2.21, 2.24]
+fiche = [1.78, 1.84, 1.79, 2.29, 2.19, 2.20, 2.22, 2.23, 2.21]
 assert all(abs(a["g"] - b) <= 0.015 for a, b in zip(laps, fiche)), [a["g"] for a in laps]
-assert [a["n"] for a in laps if a["g"] > 2] == [4, 5, 6, 7, 8, 9, 10]
+assert [a["n"] for a in laps if a["g"] > 2] == [4, 5, 6, 7, 8, 9]
 assert max(a["vmin"] for a in laps[:3]) < min(a["vmin"] for a in laps[3:])
 
 # tracé du tour 4 ramené dans une boîte 1000 x 1000
