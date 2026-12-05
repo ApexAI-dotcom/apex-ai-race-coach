@@ -40,7 +40,7 @@
    "m": "yours"
   },
   {
-   "dur": 6.95,
+   "dur": 5.75,
    "kind": "morceaux",
    "m": "end",
    "cues": [
@@ -121,5 +121,6 @@
    "t1": 27.66,
    "text": "Envoie ça au pote qui ne parle que de son chrono."
   }
- ]
+ ],
+ "footerY": 205
 }

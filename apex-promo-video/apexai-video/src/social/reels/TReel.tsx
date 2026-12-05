@@ -58,6 +58,7 @@ export const tReelSchema = z.object({
   captions: z.array(z.object({ t0: z.number(), t1: z.number(), text: z.string() })).optional(),
   label: z.string().optional(),
   safe: z.enum(["reel", "ad"]).optional(),
+  footerY: z.number().optional(), // position du pied « apexai.racing » (hors des 420 px du bas : 1500 au plus)
 });
 export type TReelProps = z.infer<typeof tReelSchema>;
 
@@ -185,7 +186,7 @@ const Beat: React.FC<{ b: z.infer<typeof beat>; t0: number; t1: number; T: numbe
   );
 };
 
-export const TReel: React.FC<TReelProps> = ({ beats, voice, voiceVolume = 1, music, musicVolume = 0.18, captions, label, safe = "reel" }) => {
+export const TReel: React.FC<TReelProps> = ({ beats, voice, voiceVolume = 1, music, musicVolume = 0.18, captions, label, safe = "reel", footerY }) => {
   const T = useTime();
   const { fps } = useVideoConfig();
   let acc = 0;
@@ -213,7 +214,7 @@ export const TReel: React.FC<TReelProps> = ({ beats, voice, voiceVolume = 1, mus
           <span style={{ background: alpha("#0A0A0A", 0.72), borderRadius: 14, padding: "12px 22px", fontFamily: FONT.display, fontWeight: 700, fontSize: 46, lineHeight: 1.15, color: C.text, textAlign: "center" }}>{fr(cap.text)}</span>
         </div>
       ) : null}
-      <Footer y={1800} />
+      {footerY === undefined ? <Footer y={1800} /> : <Footer x0={80} x1={940} y={footerY} />}
     </AbsoluteFill>
   );
 };

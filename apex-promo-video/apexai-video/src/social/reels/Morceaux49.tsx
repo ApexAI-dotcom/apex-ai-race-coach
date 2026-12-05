@@ -20,16 +20,16 @@ const W = Z.x1 - Z.x0;
 const box = (top: number): React.CSSProperties => ({ position: "absolute", left: Z.x0, width: W, top });
 const GREY = alpha(C.text, 0.24);
 const BEST = C.orange;
-/** teinte de chaque tour d'origine (le tour 8, meilleur tour, reste seul en orange) */
+/** teinte de chaque tour d'origine : rouge, blanc et gris ; l'orange vif est réservé au tour 8, meilleur tour */
 const LAP: Record<number, string> = {
-  1: alpha(C.success, 0.55),
-  2: alpha(C.primary, 0.45),
-  3: C.success,
+  1: alpha(C.primary, 0.45),
+  2: alpha(C.text, 0.5),
+  3: C.primaryDeep,
   4: alpha(C.primary, 0.7),
   5: C.text,
-  6: alpha(C.success, 0.75),
+  6: alpha(C.primary, 0.58),
   7: C.primary,
-  9: alpha(C.text, 0.68),
+  9: alpha(C.text, 0.72),
 };
 
 type Seg = (typeof DATA.segs)[number];
@@ -197,8 +197,9 @@ export const Morceaux49: React.FC<{ T: number; t0: number; t1: number; view: M49
         <div style={box(850)}>
           <Passes T={T} start={second} times={DATA.zoom["37"]} />
         </div>
-        <Sub top={1245} size={34} style={reveal(T, second + 0.3, { dur: 0.3 })}>
-          chaque passage sur ce bout : barre courte = rapide
+        <Sub top={1245} size={34} style={{ whiteSpace: "pre-line", ...reveal(T, second + 0.3, { dur: 0.3 }) }}>
+          {`chaque tour complet, sur ce bout :
+barre courte = rapide`}
         </Sub>
       </>
     );
@@ -285,9 +286,9 @@ export const Morceaux49Cover: React.FC = () => (
     <div style={{ position: "absolute", left: 80, width: 920, top: 620 }}>
       <KLine T={5} text="Ton tour *parfait*" start={0} size={104} noIn />
     </div>
-    <div style={{ position: "absolute", left: 130, top: 800 }}>
-      <Track width={820} height={790} style={(q) => (q.lap === DATA.best ? { color: BEST, width: 1.35, glow: true } : { color: GREY })} />
+    <div style={{ position: "absolute", left: 130, top: 780 }}>
+      <Track width={820} height={740} style={(q) => (q.lap === DATA.best ? { color: BEST, width: 1.35, glow: true } : { color: GREY })} />
     </div>
-    <Footer y={1800} />
+    <Footer x0={80} y={262} />
   </AbsoluteFill>
 );
