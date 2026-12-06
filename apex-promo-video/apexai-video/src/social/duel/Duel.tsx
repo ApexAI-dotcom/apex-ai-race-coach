@@ -79,9 +79,9 @@ const LapRow: React.FC<{ lap: number; text: string; top: number; size?: number }
 
 const Cover: React.FC = () => (
   <>
-    <Title text={"Ton meilleur tour a\n*perdu du temps*\nquelque part."} size={112} style={{ position: "absolute", left: M, top: 150, width: W - 2 * M }} />
-    <Body text={"9 tours complets, un seul meilleur. On le met en duel, groupe de virages par groupe de virages."} size={38} tone="white" style={{ position: "absolute", left: M, top: 610, width: 470 }} />
-    <div style={{ position: "absolute", left: M, top: 835 }}>
+    <Title text={"Ton meilleur\ntour a perdu\n*du temps*\nquelque part."} size={96} style={{ position: "absolute", left: M, top: 150, width: W - 2 * M }} />
+    <Body text={"9 tours complets, un seul meilleur. On le met en duel, groupe de virages par groupe de virages."} size={38} tone="white" style={{ position: "absolute", left: M, top: 600, width: 470 }} />
+    <div style={{ position: "absolute", left: M, top: 820 }}>
       <CtaButton text="Swipe : on cherche où" height={92} width={470} fontSize={34} />
     </div>
     <TrackMap height={380} top={550} all />
@@ -121,6 +121,7 @@ const Group: React.FC<{ i: number }> = ({ i }) => {
       <HeroNumber value={fmt(g.gap)} unit="s" size={118} tone="neutral" style={{ position: "absolute", left: M, top: 585 }} />
       <Body text="d'avance sur ce groupe" size={34} tone="soft" style={{ position: "absolute", left: M, top: 700, width: 440 }} />
       <Body text={`Temps perdu ici : tour ${data.best.lap}, ${fmt(g.loss_best)} s ; tour ${data.second.lap}, ${fmt(g.loss_second)} s.`} size={30} tone="soft" style={{ position: "absolute", left: M, top: 770, width: 440 }} />
+      {i === 1 ? <Body text="Virages 7 et 8 : pas de mesure" size={26} tone="soft" style={{ position: "absolute", left: M, top: 860, width: 440 }} /> : null}
       <TrackMap height={500} top={415} segs={[seg]} marks={marks} />
     </>
   );
@@ -130,10 +131,11 @@ const Result: React.FC = () => {
   const g3 = data.groups[2];
   return (
     <>
-      <Title text={"Même ton tour 8\nse fait *battre*."} size={100} style={{ position: "absolute", left: M, top: 140 }} />
+      <Title text={"Ton tour 8 perd\n*2 groupes sur 3.*"} size={100} style={{ position: "absolute", left: M, top: 140 }} />
       <HeroNumber value={`${data.score.best} à ${data.score.second}`} size={190} tone="gradient" style={{ position: "absolute", left: M, top: 400 }} />
       <Body text={`Le tour ${data.second.lap} reprend le groupe 3, virages ${g3.from} à ${g3.to}, de ${fmt(g3.gap)} s. Le groupe 2 se joue à ${fmt(data.groups[1].gap)} s.`} size={38} tone="white" style={{ position: "absolute", left: M, top: 610, width: 540 }} />
-      <TrackMap height={300} top={620} right={RX} segs={[{ from: data.cut[2], to: data.cut[3], color: COL_B }]} />
+      <Body text={`Il reste le plus rapide au total, de ${fmt(data.gapLap)} s.`} size={32} tone="soft" style={{ position: "absolute", left: M, top: 888, width: 760 }} />
+      <TrackMap height={250} top={600} right={RX} segs={[{ from: data.cut[2], to: data.cut[3], color: COL_B }]} />
       <div style={{ position: "absolute", left: M, top: 815 }}>
         <Dots upTo={3} />
       </div>
