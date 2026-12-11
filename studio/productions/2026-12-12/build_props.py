@@ -2,8 +2,8 @@
 # Chiffres : moteur de l'app avec balises (lap_times) : tour 9 = 50,316 s (4e sur 9), meilleur tour 8 = 49,765 s, écart 0,551 s.
 import json
 C = [(0.03, 2.07, "POV : ton pote sort du kart."), (2.58, 4.14, "« Le dernier, c'était mon meilleur. »"),
-     (4.69, 6.00, "On a sorti ses 9 tours."), (6.33, 8.81, "Son dernier tour : 50,316 s."), (9.22, 10.13, "4e sur 9."),
-     (10.56, 14.29, "Son meilleur, c'est le tour 8 : 49,765 s."), (14.66, 16.13, "Plus d'une demi-seconde d'écart."),
+     (4.69, 6.00, "On a sorti ses 9 tours."), (6.33, 8.81, "Son dernier tour : 50,316 s."), (9.22, 10.13, "4e sur 9."),
+     (10.56, 14.29, "Son meilleur : le tour 8, 49,765 s."), (14.66, 16.13, "Plus d'une demi-seconde d'écart."),
      (16.54, 18.01, "La fin de séance, ça trompe."), (18.44, 21.39, "Avant de dire « meilleur », regarde tes temps tour par tour."),
      (21.83, 23.69, "Envoie ça au pote qui dit ça à chaque séance.")]
 caps = [{"t0": a, "t1": round(b + 0.2, 2), "text": t} for a, b, t in C]

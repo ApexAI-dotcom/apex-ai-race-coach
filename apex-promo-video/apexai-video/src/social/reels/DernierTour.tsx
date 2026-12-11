@@ -59,9 +59,9 @@ export const DernierTour: React.FC<{ T: number; t0: number; t1: number; view: DT
         <div style={box(Z.y0 + 60)}>
           <KLine T={T} text="*POV :* ton pote sort du kart." start={t0} size={104} noIn />
         </div>
-        <div style={{ ...box(820), ...reveal(T, 2.5, { dur: 0.4, blur: 12, y: 30 }) }}>
-          <div style={{ padding: "54px 48px", borderRadius: 44, background: alpha(C.text, 0.07), border: `3px solid ${alpha(C.text, 0.18)}`, fontFamily: FONT.display, fontWeight: 700, fontSize: 84, lineHeight: 1.12, color: C.text }}>
-            {fr("« Le dernier, c'était mon ")}<span style={{ background: GRAD.primary, WebkitBackgroundClip: "text", color: "transparent" }}>{fr("meilleur.")}</span>{fr(" »")}
+        <div style={box(640)}>
+          <div style={{ padding: "60px 48px", borderRadius: 44, background: alpha(C.text, 0.07), border: `3px solid ${alpha(C.text, 0.18)}`, fontFamily: FONT.display, fontWeight: 700, fontSize: 112, lineHeight: 1.08, color: C.text }}>
+            {fr("« Le dernier, c'était mon ")}<span style={{ color: "#FF9933" }}>{fr("meilleur.")}</span>{fr(" »")}
           </div>
         </div>
       </>
