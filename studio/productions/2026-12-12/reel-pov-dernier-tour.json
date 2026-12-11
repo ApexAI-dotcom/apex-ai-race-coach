@@ -1,0 +1,89 @@
+{
+ "label": "",
+ "voice": "voice/2026-12-12-reel-pov-dernier-tour.mp3",
+ "voiceVolume": 1,
+ "music": "music/apexai-theme-2026-12-12.mp3",
+ "musicVolume": 0.1,
+ "beats": [
+  {
+   "dur": 4.6,
+   "kind": "dernier",
+   "d": "hook"
+  },
+  {
+   "dur": 5.8,
+   "kind": "dernier",
+   "d": "last"
+  },
+  {
+   "dur": 6.0,
+   "kind": "dernier",
+   "d": "best"
+  },
+  {
+   "dur": 5.2,
+   "kind": "dernier",
+   "d": "rule",
+   "sfx": "pings",
+   "sfxAt": -0.15
+  },
+  {
+   "dur": 3.6,
+   "kind": "dernier",
+   "d": "end"
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.03,
+   "t1": 2.27,
+   "text": "POV : ton pote sort du kart."
+  },
+  {
+   "t0": 2.58,
+   "t1": 4.34,
+   "text": "« Le dernier, c'était mon meilleur. »"
+  },
+  {
+   "t0": 4.69,
+   "t1": 6.2,
+   "text": "On a sorti ses 9 tours."
+  },
+  {
+   "t0": 6.33,
+   "t1": 9.01,
+   "text": "Son dernier tour : 50,316 s."
+  },
+  {
+   "t0": 9.22,
+   "t1": 10.33,
+   "text": "4e sur 9."
+  },
+  {
+   "t0": 10.56,
+   "t1": 14.49,
+   "text": "Son meilleur, c'est le tour 8 : 49,765 s."
+  },
+  {
+   "t0": 14.66,
+   "t1": 16.33,
+   "text": "Plus d'une demi-seconde d'écart."
+  },
+  {
+   "t0": 16.54,
+   "t1": 18.21,
+   "text": "La fin de séance, ça trompe."
+  },
+  {
+   "t0": 18.44,
+   "t1": 21.59,
+   "text": "Avant de dire « meilleur », regarde tes temps tour par tour."
+  },
+  {
+   "t0": 21.83,
+   "t1": 23.89,
+   "text": "Envoie ça au pote qui dit ça à chaque séance."
+  }
+ ],
+ "footerY": 205
+}

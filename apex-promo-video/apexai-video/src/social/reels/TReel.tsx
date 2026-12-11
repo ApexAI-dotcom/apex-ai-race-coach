@@ -13,6 +13,7 @@ import { CornerPasses, RuleCards } from "./CornerPasses";
 import { NotesPriority } from "./NotesPriority";
 import { Virage6G } from "./Virage6G";
 import { Morceaux49 } from "./Morceaux49";
+import { DernierTour } from "./DernierTour";
 
 /**
  * T-Reel — gabarit de reel piloté par les données (production quotidienne).
@@ -22,9 +23,10 @@ import { Morceaux49 } from "./Morceaux49";
  */
 const beat = z.object({
   dur: z.number().min(0.6).max(12),
-  kind: z.enum(["hook", "text", "hero", "visual", "clip", "image", "cta", "split", "passes", "rule", "notes", "virage6", "morceaux"]),
+  kind: z.enum(["hook", "text", "hero", "visual", "clip", "image", "cta", "split", "passes", "rule", "notes", "virage6", "morceaux", "dernier"]),
   m: z.enum(["hook", "others", "cut", "zoom", "yours", "end"]).optional(), // morceaux : écran affiché
   view: z.enum(["hero", "all", "b", "rank", "absent", "subtitle", "rule", "end"]).optional(), // notes : écran affiché
+  d: z.enum(["hook", "last", "best", "rule", "end"]).optional(), // dernier : écran affiché
   g: z.enum(["hook", "turn", "helmet", "neck", "bars", "slow", "rule", "end"]).optional(), // virage6 : écran affiché
   title: z.string().optional(),
   sub: z.string().optional(),
@@ -90,6 +92,9 @@ const Beat: React.FC<{ b: z.infer<typeof beat>; t0: number; t1: number; T: numbe
 
   if (b.kind === "morceaux" && b.m) {
     return <Morceaux49 T={T} t0={t0} t1={t1} view={b.m} cue={b.cues?.[0]} />;
+  }
+  if (b.kind === "dernier" && b.d) {
+    return <DernierTour T={T} t0={t0} t1={t1} view={b.d} />;
   }
   if (b.kind === "virage6" && b.g) {
     return <Virage6G T={T} t0={t0} t1={t1} view={b.g} />;
