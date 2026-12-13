@@ -103,21 +103,21 @@ export const Passages9: React.FC<{ T: number; t0: number; view: P9View }> = ({ T
     );
   }
   if (view === "first") {
-    const then = T >= 13.77;
+    const then = T >= 12.66;
     const lit: Record<number, string> = then ? Object.fromEntries(L.slice(2).map((l) => [l.n, C.orange])) : { 1: RED, 2: "#FFFFFF" };
     return (
       <>
         <Title>
-          {then ? <KLine T={T} key="b" text="Ensuite : *toujours plus de 100*" start={13.77} size={84} /> : <KLine T={T} key="a" text="Les 2 plus lents : *tours 1 et 2*" start={t0} size={84} />}
+          {then ? <KLine T={T} key="b" text="Ensuite : *toujours plus de 100*" start={12.66} size={84} /> : <KLine T={T} key="a" text="Les 2 plus lents : *tours 1 et 2*" start={t0} size={84} />}
         </Title>
         <Map lit={lit} />
         <Row>
           {then ? (
-            <Chip T={T} at={13.85} label="Vitesse d'arrivée, tours 3 à 9" value="102 à 106 km/h" color={C.orange} />
+            <Chip T={T} at={12.74} label="Vitesse d'arrivée, tours 3 à 9" value="102 à 106 km/h" color={C.orange} />
           ) : (
             <>
-              <Chip T={T} at={9.5} label="Tour 1, arrivée" value="86 km/h" color={RED} />
-              <Chip T={T} at={11.7} label="Tour 2, arrivée" value="81 km/h" color="#FFFFFF" />
+              <Chip T={T} at={8.62} label="Tour 1, arrivée" value="86 km/h" color={RED} />
+              <Chip T={T} at={10.73} label="Tour 2, arrivée" value="81 km/h" color="#FFFFFF" />
             </>
           )}
         </Row>
@@ -145,8 +145,8 @@ export const Passages9: React.FC<{ T: number; t0: number; view: P9View }> = ({ T
         </Title>
         <Map lit={{ 9: RED }} />
         <Row>
-          <Chip T={T} at={19.75} label="Tour 9, en sortie" value="85 km/h" color={RED} />
-          <Chip T={T} at={21.0} label="Temps dans le virage" value="+0,04 s" color={RED} />
+          <Chip T={T} at={18.17} label="Tour 9, en sortie" value="85 km/h" color={RED} />
+          <Chip T={T} at={20.46} label="Temps dans le virage" value="+0,04 s" color={RED} />
         </Row>
       </>
     );

@@ -6,39 +6,39 @@
  "musicVolume": 0.1,
  "beats": [
   {
-   "dur": 2.05,
+   "dur": 1.86,
    "kind": "passages9",
    "p": "hook"
   },
   {
-   "dur": 4.95,
+   "dur": 4.55,
    "kind": "passages9",
    "p": "gap"
   },
   {
-   "dur": 8.25,
+   "dur": 7.64,
    "kind": "passages9",
    "p": "first"
   },
   {
-   "dur": 3.5,
+   "dur": 3.21,
    "kind": "passages9",
    "p": "trap"
   },
   {
-   "dur": 3.75,
+   "dur": 4.95,
    "kind": "passages9",
    "p": "rate"
   },
   {
-   "dur": 2.75,
+   "dur": 2.55,
    "kind": "passages9",
    "p": "good",
    "sfx": "pings",
    "sfxAt": 0
   },
   {
-   "dur": 4.35,
+   "dur": 3.06,
    "kind": "passages9",
    "p": "end"
   }
@@ -46,57 +46,62 @@
  "captions": [
   {
    "t0": 0.05,
-   "t1": 2.08,
+   "t1": 1.9,
    "text": "Même virage, 9 passages. Lequel tu gardes ?"
   },
   {
-   "t0": 2.13,
-   "t1": 3.18,
+   "t0": 1.9,
+   "t1": 2.87,
    "text": "Virage 5."
   },
   {
-   "t0": 3.25,
-   "t1": 7.09,
+   "t0": 2.87,
+   "t1": 6.46,
    "text": "Entre le plus rapide et le plus lent : 0,76 seconde."
   },
   {
-   "t0": 7.09,
-   "t1": 9.38,
+   "t0": 6.46,
+   "t1": 8.62,
    "text": "Les deux plus lents sont les deux premiers tours."
   },
   {
-   "t0": 9.51,
-   "t1": 13.77,
+   "t0": 8.62,
+   "t1": 12.66,
    "text": "Le pilote arrive à 86, puis à 81 km/h."
   },
   {
-   "t0": 13.77,
-   "t1": 15.36,
+   "t0": 12.66,
+   "t1": 14.1,
    "text": "Ensuite, toujours plus de 100."
   },
   {
-   "t0": 15.36,
-   "t1": 18.7,
+   "t0": 14.1,
+   "t1": 17.32,
    "text": "Alors tu gardes le plus rapide au point de corde, à 64 ?"
   },
   {
-   "t0": 19.0,
-   "t1": 19.69,
+   "t0": 17.4,
+   "t1": 18.08,
    "text": "Raté."
   },
   {
-   "t0": 19.72,
-   "t1": 22.57,
-   "text": "Il ressort à 85 et finit 4 centièmes derrière."
+   "t0": 18.17,
+   "t1": 20.46,
+   "text": "Il sort à 85 km/h."
   },
   {
-   "t0": 22.57,
-   "t1": 25.38,
+   "t0": 20.46,
+   "t1": 22.26,
+   "text": "Et il finit 4 centièmes derrière."
+  },
+  {
+   "t0": 22.26,
+   "t1": 24.82,
    "text": "Le bon passe à 60 et ressort à 90."
   },
   {
-   "t0": 25.38,
-   "t1": 28.35,
+   "t0": 24.82,
+   "t1": 27.68,
    "text": "Envoie ça à celui qui regarde seulement sa vitesse en virage."
   }
  ],
