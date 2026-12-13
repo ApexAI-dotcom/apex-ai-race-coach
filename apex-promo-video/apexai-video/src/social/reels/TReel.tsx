@@ -14,6 +14,7 @@ import { NotesPriority } from "./NotesPriority";
 import { Virage6G } from "./Virage6G";
 import { Morceaux49 } from "./Morceaux49";
 import { DernierTour } from "./DernierTour";
+import { Passages9 } from "./Passages9";
 
 /**
  * T-Reel — gabarit de reel piloté par les données (production quotidienne).
@@ -23,7 +24,8 @@ import { DernierTour } from "./DernierTour";
  */
 const beat = z.object({
   dur: z.number().min(0.6).max(12),
-  kind: z.enum(["hook", "text", "hero", "visual", "clip", "image", "cta", "split", "passes", "rule", "notes", "virage6", "morceaux", "dernier"]),
+  kind: z.enum(["hook", "text", "hero", "visual", "clip", "image", "cta", "split", "passes", "rule", "notes", "virage6", "morceaux", "dernier", "passages9"]),
+  p: z.enum(["hook", "gap", "first", "trap", "rate", "good", "end"]).optional(), // passages9 : écran affiché
   m: z.enum(["hook", "others", "cut", "zoom", "yours", "end"]).optional(), // morceaux : écran affiché
   view: z.enum(["hero", "all", "b", "rank", "absent", "subtitle", "rule", "end"]).optional(), // notes : écran affiché
   d: z.enum(["hook", "last", "best", "rule", "end"]).optional(), // dernier : écran affiché
@@ -95,6 +97,9 @@ const Beat: React.FC<{ b: z.infer<typeof beat>; t0: number; t1: number; T: numbe
   }
   if (b.kind === "dernier" && b.d) {
     return <DernierTour T={T} t0={t0} t1={t1} view={b.d} />;
+  }
+  if (b.kind === "passages9" && b.p) {
+    return <Passages9 T={T} t0={t0} view={b.p} />;
   }
   if (b.kind === "virage6" && b.g) {
     return <Virage6G T={T} t0={t0} t1={t1} view={b.g} />;
